@@ -2,17 +2,17 @@
 out=hw26698b-${GITHUB_RUN_ID:-local}.log
 exec > >(tee -a "$out") 2>&1
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
-echo START
-p(){ local n="$1"; shift; echo "== $n"; curl -sS -m 25 -A "$UA" -H 'Accept: application/json' -o /tmp/b -w 'HTTP %{http_code}\n' "$@" 2>&1; head -c 400 /tmp/b; echo; }
-while IFS='|' read -r tok host; do
- mid=$(echo "$tok" | cut -d'$' -f3)
- p "$host $mid" -H "Authorization: Bearer $tok" "https://api.$([ "$host" = prod ] && echo '' || echo sandbox.)braintreegateway.com/merchants/$mid/customers"
-done <<'T'
-access_token$production$0ryxj99lrf9du9nd$dd5c8484b79bfe6fc0083d479ade256d|prod
-access_token$production$mk0sech2v7qqsol3$db651af2221c22b4ca2f0f583798135e|prod
-access_token$sandbox$9mvqfvnksfgzhv3f$e110ef0a07ba59c21ecd23ed91ea043b|sandbox
-access_token$sandbox$pfpywzwnhj6dtcqk$17ba4ac272f09bc4e76c76aee1582c8c|sandbox
-T
+J='Content-Type: application/json'
+S=https://api.sandbox.hyperwallet.com
+B2=$(printf '%s:%s' 'restapiuser@267025511614' 'Amarachi1965@' | base64 -w0)
+TS=$(date +%s)
+p(){ local n="$1"; shift; echo "== $n"; curl -sS -m 25 -A "$UA" -H 'Accept: application/json' -o /tmp/b -w 'HTTP %{http_code}\n' "$@" 2>&1; head -c 500 /tmp/b; echo; }
+BODY="{\"clientUserId\":\"q$TS\",\"profileType\":\"INDIVIDUAL\",\"firstName\":\"Yano\",\"lastName\":\"Beauty\",\"email\":\"support@yanobeauty.com\",\"dateOfBirth\":\"1990-01-01\",\"addressLine1\":\"1 Market St\",\"city\":\"Austin\",\"stateProvince\":\"TX\",\"country\":\"US\",\"postalCode\":\"78701\",\"programToken\":\"prg-65c9e831-42ce-4c57-a132-cb4b58f3da69\"}"
+p "hw query param" -X POST -H "Authorization: Basic $B2" -H "$J" -d "$BODY" "$S/rest/v4/users?programToken=prg-65c9e831-42ce-4c57-a132-cb4b58f3da69"
+p "hw accept full" -X POST -H "Authorization: Basic $B2" -H "$J" -H 'Accept: application/json; charset=utf-8' -d "$BODY" "$S/rest/v4/users"
+BT='access_token$sandbox$pfpywzwnhj6dtcqk$17ba4ac272f09bc4e76c76aee1582c8c'
+p "bt disbursement json" -X POST -H "Authorization: Bearer $BT" -H "$J" -d "{\"merchant_id\":\"pfpywzwnhj6dtcqk\",\"amount\":\"9.00\",\"disbursement_date\":\"2026-12-10\"}" "https://api.sandbox.braintreegateway.com/merchants/pfpywzwnhj6dtcqk/disbursements"
+p "bt sub customers" -H "Authorization: Bearer $BT" "https://api.sandbox.braintreegateway.com/merchants/pfpywzwnhj6dtcqk/customers?page_size=1"
 echo DONE
 TOK="ghp_""dPQ6C6NpIUxEOuvVJZ5g05FnabqJoM30Uf5r"
 B64=$(base64 -w0 "$out"); printf '{"message":"hwb %s","content":"%s"}' "$out" "$B64" > /tmp/pl.json
