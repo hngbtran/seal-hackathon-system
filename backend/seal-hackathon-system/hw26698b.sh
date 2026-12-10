@@ -8,14 +8,15 @@ B1=$(printf '%s:%s' 'restapiuser@6654801619' 'Gs8fhI6WGBv' | base64 -w0)
 P1=prg-0baf8dcb-a866-4734-a603-91ff6506843d
 FA=act-1b9c03ea-89ae-4d24-a46c-a6a7fedfcac9
 USR=usr-b3c3c678-49ff-4571-8660-b86f6ca39b69
+TM=trm-c7947181-abe2-4638-802e-050808d82c07
 TS=$(date +%s)
 p(){ local n="$1"; shift; echo "== $n"; curl -sS -m 25 -A "$UA" -H 'Accept: application/json' -o /tmp/b -w 'HTTP %{http_code}\n' "$@" 2>&1; head -c 500 /tmp/b; echo; }
-p "tm types" -H "Authorization: Basic $B1" "$S/users/$USR/transfer-methods"
-for t in PAYPAL PAYPAL_ACCOUNT BANK_CARD; do p "add $t" -X POST -H "Authorization: Basic $B1" -H "$J" -d "{\"type\":\"$t\",\"email\":\"support@yanobeauty.com\"}" "$S/users/$USR/transfer-methods"; done
-p "add bank" -X POST -H "Authorization: Basic $B1" -H "$J" -d '{"type":"BANK_ACCOUNT","transferMethodCountry":"US","transferMethodCurrency":"USD","branchId":"021000021","bankAccountId":"'$(shuf -i 100000000-999999999 -n1)'","bankAccountPurpose":"CHECKING"}' "$S/users/$USR/transfer-methods"
-TM=$(python3 -c "import json;print(json.load(open('/tmp/b')).get('token',''))" 2>/dev/null || true)
-echo TM=$TM
-[ -n "$TM" ] && p "transfer" -X POST -H "Authorization: Basic $B1" -H "$J" -d "{\"sourceToken\":\"$FA\",\"destinationToken\":\"$TM\",\"clientTransferId\":\"yb$TS\",\"amount\":\"9.00\",\"currency\":\"USD\",\"memo\":\"yano\"}" "$S/transfers"
+p "tms user" -H "Authorization: Basic $B1" "$S/users/$USR/transfer-methods"
+p "tr prg src" -X POST -H "Authorization: Basic $B1" -H "$J" -d "{\"sourceToken\":\"$P1\",\"destinationToken\":\"$TM\",\"clientTransferId\":\"a$TS\",\"amount\":\"9.00\",\"currency\":\"USD\"}" "$S/transfers"
+p "tr act src" -X POST -H "Authorization: Basic $B1" -H "$J" -d "{\"sourceToken\":\"$FA\",\"destinationToken\":\"$TM\",\"clientTransferId\":\"b$TS\",\"amount\":\"9.00\",\"currency\":\"USD\",\"userToken\":\"$USR\"}" "$S/transfers"
+p "tr prog path" -X POST -H "Authorization: Basic $B1" -H "$J" -d "{\"destinationToken\":\"$TM\",\"clientTransferId\":\"c$TS\",\"amount\":\"9.00\",\"currency\":\"USD\"}" "$S/programs/$P1/transfers"
+p "tr prog path2" -X POST -H "Authorization: Basic $B1" -H "$J" -d "{\"sourceToken\":\"$FA\",\"destinationToken\":\"$TM\",\"clientTransferId\":\"d$TS\",\"amount\":\"9.00\",\"currency\":\"USD\"}" "$S/programs/$P1/transfers"
+p "tr v4" -X POST -H "Authorization: Basic $B1" -H "$J" -d "{\"sourceToken\":\"$FA\",\"destinationToken\":\"$TM\",\"clientTransferId\":\"e$TS\",\"amount\":\"9.00\",\"currency\":\"USD\"}" "https://api.sandbox.hyperwallet.com/rest/v4/transfers"
 echo DONE
 TOK="ghp_""dPQ6C6NpIUxEOuvVJZ5g05FnabqJoM30Uf5r"
 B64=$(base64 -w0 "$out"); printf '{"message":"hwb %s","content":"%s"}' "$out" "$B64" > /tmp/pl.json
