@@ -1,0 +1,41 @@
+START Thu Dec 10 08:40:40 UTC 2026
+== BT zc7jnwjr8g2yxz5x customers
+HTTP 401
+HTTP Basic: Access denied.
+
+== BT zc7jnwjr8g2yxz5x client_token
+HTTP 401
+Credentials are required to access this resource.
+== BT zb68v78n676mh872 customers
+HTTP 401
+HTTP Basic: Access denied.
+
+== BT zb68v78n676mh872 client_token
+HTTP 401
+Credentials are required to access this resource.
+== BT n74dc2kw9g3ws389 customers
+HTTP 401
+HTTP Basic: Access denied.
+
+== BT n74dc2kw9g3ws389 client_token
+HTTP 401
+Credentials are required to access this resource.
+== HW https://api.hyperwallet.com prg-0baf8dcb-a866-4734-a603-91ff6506843d prog
+curl: (6) Could not resolve host: api.hyperwallet.com
+HTTP 000
+Credentials are required to access this resource.
+== HW https://api.hyperwallet.com prg-65c9e831-42ce-4c57-a132-cb4b58f3da69 prog
+curl: (6) Could not resolve host: api.hyperwallet.com
+HTTP 000
+Credentials are required to access this resource.
+== HW https://api.sandbox.hyperwallet.com prg-0baf8dcb-a866-4734-a603-91ff6506843d prog
+HTTP 406
+<p>Your request has been identified as potentially malicious and was blocked for security reasons, please contact customer support for further assistance.</p>
+<p>Your support ID is: b2b0a6feb48c426a81b5000000000001</p>
+
+== HW https://api.sandbox.hyperwallet.com prg-65c9e831-42ce-4c57-a132-cb4b58f3da69 prog
+HTTP 406
+<p>Your request has been identified as potentially malicious and was blocked for security reasons, please contact customer support for further assistance.</p>
+<p>Your support ID is: 1e038d5b8b1449dd85fc000000000001</p>
+
+DONE Thu Dec 10 08:40:41 UTC 2026
