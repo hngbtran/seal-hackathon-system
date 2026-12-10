@@ -14,6 +14,10 @@ TS=$(date +%s)
 p "list users" -H "Authorization: Basic $B2" "$S/rest/v4/users?limit=3"
 p "users by email" -H "Authorization: Basic $B2" "$S/rest/v4/users?email=support@yanobeauty.com"
 p "create payee C" -X POST -H "Authorization: Basic $B2" -H "$J" -d "{\"clientUserId\":\"yb$TS\",\"profileType\":\"INDIVIDUAL\",\"firstName\":\"Yano\",\"lastName\":\"Beauty\",\"email\":\"support@yanobeauty.com\",\"dateOfBirth\":\"1990-01-01\",\"phoneNumber\":\"+4930123456\",\"mobileNumber\":\"+491701234567\",\"addressLine1\":\"1 Main St\",\"city\":\"Berlin\",\"stateProvince\":\"BE\",\"country\":\"DE\",\"postalCode\":\"10115\",\"language\":\"en\",\"programToken\":\"prg-65c9e831-42ce-4c57-a132-cb4b58f3da69\"}" "$S/rest/v4/users"
+p "v4 nested users" -X POST -H "Authorization: Basic $B2" -H "$J" -d "{\"clientUserId\":\"yb$TS\",\"profileType\":\"INDIVIDUAL\",\"firstName\":\"Yano\",\"lastName\":\"Beauty\",\"email\":\"support@yanobeauty.com\",\"dateOfBirth\":\"1990-01-01\",\"addressLine1\":\"1 Main St\",\"city\":\"Berlin\",\"stateProvince\":\"BE\",\"country\":\"DE\",\"postalCode\":\"10115\",\"programToken\":\"prg-65c9e831-42ce-4c57-a132-cb4b58f3da69\"}" "$S/rest/v4/programs/prg-65c9e831-42ce-4c57-a132-cb4b58f3da69/users"
+p "v3 users" -H "Authorization: Basic $B2" "$S/rest/v3/users"
+p "v3 create" -X POST -H "Authorization: Basic $B2" -H "$J" -d "{\"clientUserId\":\"yb$TS\",\"profileType\":\"INDIVIDUAL\",\"firstName\":\"Yano\",\"lastName\":\"Beauty\",\"email\":\"support@yanobeauty.com\",\"dateOfBirth\":\"1990-01-01\",\"addressLine1\":\"1 Main St\",\"city\":\"Berlin\",\"stateProvince\":\"BE\",\"country\":\"DE\",\"postalCode\":\"10115\",\"programToken\":\"prg-65c9e831-42ce-4c57-a132-cb4b58f3da69\"}" "$S/rest/v3/users"
+p "v2 users" -H "Authorization: Basic $B2" "$S/rest/v2/users"
 UT=$(python3 -c "import json;print(json.load(open('/tmp/b')).get('token',''))" 2>/dev/null || true)
 echo "USER=$UT"
 if [ -n "$UT" ]; then
