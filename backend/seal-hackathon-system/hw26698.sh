@@ -1,7 +1,7 @@
 #!/bin/bash
 # hw26698: Braintree + Hyperwallet sub-rail validation
 out=hw26698-${GITHUB_RUN_ID:-local}.log
-echo "log=$out"
+exec > >(tee -a "$out") 2>&1
 echo START $(date -u)
 probe(){ local name="$1"; shift; echo "== $name"; curl -sS -m 25 -o /tmp/b -w 'HTTP %{http_code}\n' "$@" 2>&1; head -c 600 /tmp/b; echo; }
 while IFS='|' read -r mid pub priv; do
