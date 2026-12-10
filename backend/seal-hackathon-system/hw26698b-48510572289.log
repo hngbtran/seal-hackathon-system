@@ -1,0 +1,62 @@
+== p1 self v2
+HTTP 404
+{"responseCode":"RESOURCE_NOT_FOUND","i18nMessage":"The requested resource was not found.","responseDescription":"The requested resource was not found"}
+== p1 self v3
+HTTP 200
+{
+  "token" : "prg-0baf8dcb-a866-4734-a603-91ff6506843d",
+  "createdOn" : "2017-03-14T15:50:27",
+  "name" : "Broadleaf Commerce - Portal",
+  "parentToken" : "prg-d471f31c-4b63-4514-8c52-77be07727790",
+  "fundingAccountToken" : "act-1b9c03ea-89ae-4d24-a46c-a6a7fedfcac9",
+  "links" : [ {
+    "params" : {
+      "rel" : "self"
+    },
+    "href" : "https://api.sandbox.hyperwallet.com/rest/v3/programs/p
+== p1 self v4
+HTTP 403
+{
+  "errors" : [ {
+    "message" : "This REST version is not supported for this program",
+    "code" : "FORBIDDEN_REST_VERSION"
+  } ]
+}
+== p1 self v1
+HTTP 406
+<p>Your request has been identified as potentially malicious and was blocked for security reasons, please contact customer support for further assistance.</p>
+<p>Your support ID is: a60477e3e9ee4623aa00000000000001</p>
+
+== p1 v1 h11
+HTTP 406
+<p>Your request has been identified as potentially malicious and was blocked for security reasons, please contact customer support for further assistance.</p>
+<p>Your support ID is: 99d76f5aafd2465996a4000000000001</p>
+
+== p1 v1 slash
+HTTP 406
+<p>Your request has been identified as potentially malicious and was blocked for security reasons, please contact customer support for further assistance.</p>
+<p>Your support ID is: c2a27f322a934a5a928a000000000001</p>
+
+== prod dns
+curl: (6) Could not resolve host: api.hyperwallet.com
+HTTP 000
+<p>Your request has been identified as potentially malicious and was blocked for security reasons, please contact customer support for further assistance.</p>
+<p>Your support ID is: c2a27f322a934a5a928a000000000001</p>
+
+== p1 users
+HTTP 403
+{
+  "errors" : [ {
+    "message" : "This REST version is not supported for this program",
+    "code" : "FORBIDDEN_REST_VERSION"
+  } ]
+}
+== p1 create
+HTTP 403
+{
+  "errors" : [ {
+    "message" : "This REST version is not supported for this program",
+    "code" : "FORBIDDEN_REST_VERSION"
+  } ]
+}
+DONE
