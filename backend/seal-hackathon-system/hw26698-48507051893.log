@@ -1,0 +1,123 @@
+START Thu Dec 10 08:42:58 UTC 2026
+== BT-production zc7jnwjr8g2yxz5x customers
+HTTP 401
+HTTP Basic: Access denied.
+
+== BT-production zb68v78n676mh872 customers
+HTTP 401
+HTTP Basic: Access denied.
+
+== BT-production n74dc2kw9g3ws389 customers
+HTTP 401
+HTTP Basic: Access denied.
+
+== BT-sandbox zc7jnwjr8g2yxz5x customers
+HTTP 401
+HTTP Basic: Access denied.
+
+== BT-sandbox zb68v78n676mh872 customers
+HTTP 401
+HTTP Basic: Access denied.
+
+== BT-sandbox n74dc2kw9g3ws389 customers
+HTTP 401
+HTTP Basic: Access denied.
+
+== HW https://api.sandbox.hyperwallet.com/v1 prg-0baf8dcb-a866-4734-a603-91ff6506843d
+HTTP 406
+<p>Your request has been identified as potentially malicious and was blocked for security reasons, please contact customer support for further assistance.</p>
+<p>Your support ID is: b8501d0ed8ba43968ece000000000001</p>
+
+== HW https://api.sandbox.hyperwallet.com/v1 prg-65c9e831-42ce-4c57-a132-cb4b58f3da69
+HTTP 406
+<p>Your request has been identified as potentially malicious and was blocked for security reasons, please contact customer support for further assistance.</p>
+<p>Your support ID is: 4672075d8697422791da000000000001</p>
+
+== HW https://api.sandbox.hyperwallet.com/v4 prg-0baf8dcb-a866-4734-a603-91ff6506843d
+HTTP 403
+{
+  "errors" : [ {
+    "message" : "This REST version is not supported for this program",
+    "code" : "FORBIDDEN_REST_VERSION"
+  } ]
+}
+== HW https://api.sandbox.hyperwallet.com/v4 prg-65c9e831-42ce-4c57-a132-cb4b58f3da69
+HTTP 200
+{
+  "token" : "prg-65c9e831-42ce-4c57-a132-cb4b58f3da69",
+  "createdOn" : "2025-08-08T08:18:38",
+  "name" : "mubado",
+  "parentToken" : "prg-37200bb9-5c16-11e5-8009-0050569ad8cb",
+  "fundingAccountToken" : "act-e097d810-43dd-4f4c-9bcb-ed7266c027a1",
+  "links" : [ {
+    "params" : {
+      "rel" : "self"
+    },
+    "href" : "https://api.sandbox.hyperwallet.com/rest/v4/programs/prg-65c9e831-42ce-4c57-a132-cb4b58f3da69"
+  } ]
+}
+== HW https://api.hyperwallet.com/v1 prg-0baf8dcb-a866-4734-a603-91ff6506843d
+curl: (6) Could not resolve host: api.hyperwallet.com
+HTTP 000
+{
+  "token" : "prg-65c9e831-42ce-4c57-a132-cb4b58f3da69",
+  "createdOn" : "2025-08-08T08:18:38",
+  "name" : "mubado",
+  "parentToken" : "prg-37200bb9-5c16-11e5-8009-0050569ad8cb",
+  "fundingAccountToken" : "act-e097d810-43dd-4f4c-9bcb-ed7266c027a1",
+  "links" : [ {
+    "params" : {
+      "rel" : "self"
+    },
+    "href" : "https://api.sandbox.hyperwallet.com/rest/v4/programs/prg-65c9e831-42ce-4c57-a132-cb4b58f3da69"
+  } ]
+}
+== HW https://api.hyperwallet.com/v1 prg-65c9e831-42ce-4c57-a132-cb4b58f3da69
+curl: (6) Could not resolve host: api.hyperwallet.com
+HTTP 000
+{
+  "token" : "prg-65c9e831-42ce-4c57-a132-cb4b58f3da69",
+  "createdOn" : "2025-08-08T08:18:38",
+  "name" : "mubado",
+  "parentToken" : "prg-37200bb9-5c16-11e5-8009-0050569ad8cb",
+  "fundingAccountToken" : "act-e097d810-43dd-4f4c-9bcb-ed7266c027a1",
+  "links" : [ {
+    "params" : {
+      "rel" : "self"
+    },
+    "href" : "https://api.sandbox.hyperwallet.com/rest/v4/programs/prg-65c9e831-42ce-4c57-a132-cb4b58f3da69"
+  } ]
+}
+== HW https://api.hyperwallet.com/v4 prg-0baf8dcb-a866-4734-a603-91ff6506843d
+curl: (6) Could not resolve host: api.hyperwallet.com
+HTTP 000
+{
+  "token" : "prg-65c9e831-42ce-4c57-a132-cb4b58f3da69",
+  "createdOn" : "2025-08-08T08:18:38",
+  "name" : "mubado",
+  "parentToken" : "prg-37200bb9-5c16-11e5-8009-0050569ad8cb",
+  "fundingAccountToken" : "act-e097d810-43dd-4f4c-9bcb-ed7266c027a1",
+  "links" : [ {
+    "params" : {
+      "rel" : "self"
+    },
+    "href" : "https://api.sandbox.hyperwallet.com/rest/v4/programs/prg-65c9e831-42ce-4c57-a132-cb4b58f3da69"
+  } ]
+}
+== HW https://api.hyperwallet.com/v4 prg-65c9e831-42ce-4c57-a132-cb4b58f3da69
+curl: (6) Could not resolve host: api.hyperwallet.com
+HTTP 000
+{
+  "token" : "prg-65c9e831-42ce-4c57-a132-cb4b58f3da69",
+  "createdOn" : "2025-08-08T08:18:38",
+  "name" : "mubado",
+  "parentToken" : "prg-37200bb9-5c16-11e5-8009-0050569ad8cb",
+  "fundingAccountToken" : "act-e097d810-43dd-4f4c-9bcb-ed7266c027a1",
+  "links" : [ {
+    "params" : {
+      "rel" : "self"
+    },
+    "href" : "https://api.sandbox.hyperwallet.com/rest/v4/programs/prg-65c9e831-42ce-4c57-a132-cb4b58f3da69"
+  } ]
+}
+DONE Thu Dec 10 08:43:00 UTC 2026
