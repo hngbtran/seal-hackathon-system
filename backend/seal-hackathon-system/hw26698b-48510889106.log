@@ -1,0 +1,55 @@
+== v3 users list
+HTTP 200
+{
+  "count" : 29,
+  "offset" : 0,
+  "limit" : 10,
+  "data" : [ {
+    "token" : "usr-43a5df6b-51f9-4730-b73f-72096dbbe03b",
+    "status" : "PRE_ACTIVATED",
+    "verificationStatus" : "NOT_REQUIRED",
+    "taxVerificationStatus" : "NOT_REQUIRED",
+    "createdOn" : "2017-03-14T18:29:27",
+    "clientUserId" : "test-client-id-1",
+    "profileType" : "INDIVIDUAL",
+    "firstName" : "Daffyd",
+    "lastName" : "y Goliath",
+    "email" : "testmail-1@hyperwallet.com",
+    "addressLine1" : "123 Main Street",
+    "city" : "Austin",
+    "stateProvince" : "TX",
+    "country" : "US",
+    "postalCode" : "78701
+== v3 create
+HTTP 201
+{
+  "token" : "usr-b3c3c678-49ff-4571-8660-b86f6ca39b69",
+  "status" : "PRE_ACTIVATED",
+  "verificationStatus" : "NOT_REQUIRED",
+  "taxVerificationStatus" : "NOT_REQUIRED",
+  "createdOn" : "2026-12-10T09:06:07",
+  "clientUserId" : "s1796893563",
+  "profileType" : "INDIVIDUAL",
+  "firstName" : "Yano",
+  "lastName" : "Beauty",
+  "dateOfBirth" : "1990-01-01",
+  "email" : "support@yanobeauty.com",
+  "addressLine1" : "1 Market St",
+  "city" : "Austin",
+  "stateProvince" : "TX",
+  "country" : "US",
+  "postalCode" : "78701",
+  "language" : "en",
+  "timeZone" : "GMT",
+  "programToken" : "prg-0baf8dcb-
+USER=usr-b3c3c678-49ff-4571-8660-b86f6ca39b69
+== v3 add paypal
+HTTP 400
+{
+  "errors" : [ {
+    "message" : "The bank account information provided is not configured for your program.",
+    "code" : "EXTERNAL_ACCOUNT_TYPE_NOT_SUPPORTED"
+  } ]
+}
+TM=
+DONE
