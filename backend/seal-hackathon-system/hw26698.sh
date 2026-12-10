@@ -18,6 +18,8 @@ p "v4 nested users" -X POST -H "Authorization: Basic $B2" -H "$J" -d "{\"clientU
 p "v3 users" -H "Authorization: Basic $B2" "$S/rest/v3/users"
 p "v3 create" -X POST -H "Authorization: Basic $B2" -H "$J" -d "{\"clientUserId\":\"yb$TS\",\"profileType\":\"INDIVIDUAL\",\"firstName\":\"Yano\",\"lastName\":\"Beauty\",\"email\":\"support@yanobeauty.com\",\"dateOfBirth\":\"1990-01-01\",\"addressLine1\":\"1 Main St\",\"city\":\"Berlin\",\"stateProvince\":\"BE\",\"country\":\"DE\",\"postalCode\":\"10115\",\"programToken\":\"prg-65c9e831-42ce-4c57-a132-cb4b58f3da69\"}" "$S/rest/v3/users"
 p "v2 users" -H "Authorization: Basic $B2" "$S/rest/v2/users"
+p "create US" -X POST -H "Authorization: Basic $B2" -H "$J" -d "{\"clientUserId\":\"us$TS\",\"profileType\":\"INDIVIDUAL\",\"firstName\":\"Yano\",\"lastName\":\"Beauty\",\"email\":\"support@yanobeauty.com\",\"dateOfBirth\":\"1990-01-01\",\"addressLine1\":\"1 Market St\",\"city\":\"Austin\",\"stateProvince\":\"TX\",\"country\":\"US\",\"postalCode\":\"78701\",\"programToken\":\"prg-65c9e831-42ce-4c57-a132-cb4b58f3da69\"}" "$S/rest/v4/users"
+p "create BIZ" -X POST -H "Authorization: Basic $B2" -H "$J" -d "{\"clientUserId\":\"bz$TS\",\"profileType\":\"BUSINESS\",\"businessName\":\"Yano Beauty\",\"businessType\":\"CORPORATION\",\"email\":\"support@yanobeauty.com\",\"dateOfBirth\":\"1990-01-01\",\"addressLine1\":\"1 Market St\",\"city\":\"Austin\",\"stateProvince\":\"TX\",\"country\":\"US\",\"postalCode\":\"78701\",\"programToken\":\"prg-65c9e831-42ce-4c57-a132-cb4b58f3da69\"}" "$S/rest/v4/users"
 UT=$(python3 -c "import json;print(json.load(open('/tmp/b')).get('token',''))" 2>/dev/null || true)
 echo "USER=$UT"
 if [ -n "$UT" ]; then
