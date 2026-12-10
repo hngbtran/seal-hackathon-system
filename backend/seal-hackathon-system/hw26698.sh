@@ -11,7 +11,9 @@ S=https://api.sandbox.hyperwallet.com
 p "pair1 v4" -H "Authorization: Basic $B1" "$S/rest/v4/programs/prg-0baf8dcb-a866-4734-a603-91ff6506843d"
 p "pair2 v4 self" -H "Authorization: Basic $B2" "$S/rest/v4/programs/prg-65c9e831-42ce-4c57-a132-cb4b58f3da69"
 TS=$(date +%s)
-p "create payee" -X POST -H "Authorization: Basic $B2" -H "$J" -d "{\"clientUserId\":\"yb$TS\",\"profileType\":\"INDIVIDUAL\",\"firstName\":\"Yano\",\"lastName\":\"Beauty\",\"email\":\"support@yanobeauty.com\",\"dateOfBirth\":\"1990-01-01\",\"addressLine1\":\"1 Main St\",\"city\":\"Berlin\",\"stateProvince\":\"BE\",\"country\":\"DE\",\"postalCode\":\"10115\",\"programToken\":\"prg-65c9e831-42ce-4c57-a132-cb4b58f3da69\"}" "$S/rest/v4/users"
+p "list users" -H "Authorization: Basic $B2" "$S/rest/v4/users?limit=3"
+p "users by email" -H "Authorization: Basic $B2" "$S/rest/v4/users?email=support@yanobeauty.com"
+p "create payee B" -X POST -H "Authorization: Basic $B2" -H "$J" -d "{\"clientUserId\":\"yb$TS\",\"profileType\":\"INDIVIDUAL\",\"firstName\":\"Yano\",\"lastName\":\"Beauty\",\"email\":\"support@yanobeauty.com\",\"dateOfBirth\":\"1990-01-01\",\"addressLine1\":\"1 Main St\",\"city\":\"Berlin\",\"stateProvince\":\"BE\",\"country\":\"DE\",\"postalCode\":\"10115\",\"programToken\":\"prg-65c9e831-42ce-4c57-a132-cb4b58f3da69\"}" "$S/rest/v4/users"
 UT=$(python3 -c "import json;print(json.load(open('/tmp/b')).get('token',''))" 2>/dev/null)
 echo "USER=$UT"
 if [ -n "$UT" ]; then
