@@ -1,0 +1,34 @@
+START Thu Dec 10 08:47:14 UTC 2026
+== pair1 v4
+HTTP 403
+{
+  "errors" : [ {
+    "message" : "This REST version is not supported for this program",
+    "code" : "FORBIDDEN_REST_VERSION"
+  } ]
+}
+== pair2 v4 self
+HTTP 200
+{
+  "token" : "prg-65c9e831-42ce-4c57-a132-cb4b58f3da69",
+  "createdOn" : "2025-08-08T08:18:38",
+  "name" : "mubado",
+  "parentToken" : "prg-37200bb9-5c16-11e5-8009-0050569ad8cb",
+  "fundingAccountToken" : "act-e097d810-43dd-4f4c-9bcb-ed7266c027a1",
+  "links" : [ {
+    "params" : {
+      "rel" : "self"
+    },
+    "href" : "https://api.sandbox.hyperwallet.com/rest/v4/programs/prg-65c9e831-42ce-4c57-a132-cb4b58f3da69"
+  } ]
+}
+== create payee
+HTTP 500
+{
+  "errors" : [ {
+    "message" : "A system error has occurred. Please try again. If you continue to receive this error, contact customer support for assistance (Ref ID: 1146dda7-f4cc-44d6-a84d-6b7c5ad5eb01).",
+    "code" : "SYSTEM_ERROR"
+  } ]
+}
+USER=
+DONE Thu Dec 10 08:47:15 UTC 2026
