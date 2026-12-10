@@ -1,0 +1,23 @@
+== hw query param
+HTTP 500
+{
+  "errors" : [ {
+    "message" : "A system error has occurred. Please try again. If you continue to receive this error, contact customer support for assistance (Ref ID: 817c60cc-415b-49bb-92b0-70038505b47a).",
+    "code" : "SYSTEM_ERROR"
+  } ]
+}
+== hw accept full
+HTTP 500
+{
+  "errors" : [ {
+    "message" : "A system error has occurred. Please try again. If you continue to receive this error, contact customer support for assistance (Ref ID: 7cd7d1a5-23c2-4ef2-954b-4c82ab607a70).",
+    "code" : "SYSTEM_ERROR"
+  } ]
+}
+== bt disbursement json
+HTTP 404
+
+== bt sub customers
+HTTP 200
+{"current_page_number":1,"page_size":50,"total_items":9,"customer":[{"id":"824467723","merchant_id":"pfpywzwnhj6dtcqk","first_name":null,"last_name":null,"company":null,"email":null,"phone":null,"international_phone":{"country_code":null,"national_number":null},"fax":null,"website":null,"created_at":"2018-03-28T16:29:43Z","updated_at":"2026-04-05T12:09:41Z","custom_fields":null,"global_id":"Y3VzdG9tZXJfODI0NDY3NzIz","credit_cards":[],"paypal_accounts":[{"billing_agreement_id":"B-04N72995SE126193
+DONE
