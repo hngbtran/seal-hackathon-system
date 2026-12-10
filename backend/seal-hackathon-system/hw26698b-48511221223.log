@@ -1,0 +1,44 @@
+== tm types
+HTTP 204
+
+== add PAYPAL
+HTTP 400
+{
+  "errors" : [ {
+    "message" : "type is invalid",
+    "fieldName" : "type",
+    "code" : "INVALID_FIELD_VALUE"
+  } ]
+}
+== add PAYPAL_ACCOUNT
+HTTP 400
+{
+  "errors" : [ {
+    "message" : "The bank account information provided is not configured for your program.",
+    "code" : "EXTERNAL_ACCOUNT_TYPE_NOT_SUPPORTED"
+  } ]
+}
+== add BANK_CARD
+HTTP 400
+{
+  "errors" : [ {
+    "message" : "You must provide a value for this field",
+    "fieldName" : "transferMethodCurrency",
+    "code" : "CONSTRAINT_VIOLATIONS"
+  }, {
+    "message" : "You must provide a value for this field",
+    "fieldName" : "transferMethodCountry",
+    "code" : "CONSTRAINT_VIOLATIONS"
+  } ]
+}
+== add bank
+HTTP 400
+{
+  "errors" : [ {
+    "message" : "The account information you provided is already registered. Please note that duplications are not allowed.",
+    "code" : "DUPLICATE_EXTERNAL_ACCOUNT_CREATION",
+    "relatedResources" : [ ]
+  } ]
+}
+TM=
+DONE
