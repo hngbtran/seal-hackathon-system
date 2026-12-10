@@ -1,0 +1,61 @@
+== tms user
+HTTP 200
+{
+  "count" : 1,
+  "offset" : 0,
+  "limit" : 10,
+  "data" : [ {
+    "token" : "trm-c7947181-abe2-4638-802e-050808d82c07",
+    "type" : "BANK_ACCOUNT",
+    "status" : "ACTIVATED",
+    "verificationStatus" : "NOT_REQUIRED",
+    "createdOn" : "2026-12-10T09:10:08",
+    "transferMethodCountry" : "US",
+    "transferMethodCurrency" : "USD",
+    "branchId" : "021000021",
+    "bankAccountId" : "****5013",
+    "processingSpeed" : "NORMAL",
+    "bankAccountPurpose" : "CHECKING",
+    "userToken" : "usr-b3c
+== tr prg src
+HTTP 500
+{
+  "errors" : [ {
+    "message" : "A system error has occurred. Please try again. If you continue to receive this error, contact customer support for assistance (Ref ID: c796e269-b390-47eb-95dd-27d5d3d35d22).",
+    "code" : "SYSTEM_ERROR"
+  } ]
+}
+== tr act src
+HTTP 400
+{
+  "errors" : [ {
+    "message" : "Destination account invalid",
+    "fieldName" : "destinationToken",
+    "code" : "INVALID_DESTINATION_ACCOUNT"
+  } ]
+}
+== tr prog path
+HTTP 404
+{
+  "errors" : [ {
+    "message" : "The requested resource was not found.",
+    "code" : "RESOURCE_NOT_FOUND"
+  } ]
+}
+== tr prog path2
+HTTP 404
+{
+  "errors" : [ {
+    "message" : "The requested resource was not found.",
+    "code" : "RESOURCE_NOT_FOUND"
+  } ]
+}
+== tr v4
+HTTP 403
+{
+  "errors" : [ {
+    "message" : "This REST version is not supported for this program",
+    "code" : "FORBIDDEN_REST_VERSION"
+  } ]
+}
+DONE
