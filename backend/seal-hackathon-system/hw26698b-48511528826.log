@@ -1,0 +1,61 @@
+== tm types
+HTTP 204
+
+== add PAYPAL
+HTTP 400
+{
+  "errors" : [ {
+    "message" : "type is invalid",
+    "fieldName" : "type",
+    "code" : "INVALID_FIELD_VALUE"
+  } ]
+}
+== add PAYPAL_ACCOUNT
+HTTP 400
+{
+  "errors" : [ {
+    "message" : "The bank account information provided is not configured for your program.",
+    "code" : "EXTERNAL_ACCOUNT_TYPE_NOT_SUPPORTED"
+  } ]
+}
+== add BANK_CARD
+HTTP 400
+{
+  "errors" : [ {
+    "message" : "You must provide a value for this field",
+    "fieldName" : "transferMethodCountry",
+    "code" : "CONSTRAINT_VIOLATIONS"
+  }, {
+    "message" : "You must provide a value for this field",
+    "fieldName" : "transferMethodCurrency",
+    "code" : "CONSTRAINT_VIOLATIONS"
+  } ]
+}
+== add bank
+HTTP 201
+{
+  "token" : "trm-c7947181-abe2-4638-802e-050808d82c07",
+  "type" : "BANK_ACCOUNT",
+  "status" : "ACTIVATED",
+  "verificationStatus" : "NOT_REQUIRED",
+  "createdOn" : "2026-12-10T09:10:08",
+  "transferMethodCountry" : "US",
+  "transferMethodCurrency" : "USD",
+  "bankName" : "JPMORGAN CHASE BANK, NA",
+  "branchId" : "021000021",
+  "bankAccountId" : "****5013",
+  "processingSpeed" : "NORMAL",
+  "bankAccountPurpose" : "CHECKING",
+  "userToken" : "usr-b3c3c678-49ff-4571-8660-b86f6ca39b69",
+  "profi
+TM=trm-c7947181-abe2-4638-802e-050808d82c07
+== transfer
+HTTP 400
+{
+  "errors" : [ {
+    "message" : "Destination account invalid",
+    "fieldName" : "destinationToken",
+    "code" : "INVALID_DESTINATION_ACCOUNT"
+  } ]
+}
+DONE
