@@ -1,0 +1,83 @@
+START Thu Dec 10 08:59:07 UTC 2026
+== pair1 v4
+HTTP 403
+{
+  "errors" : [ {
+    "message" : "This REST version is not supported for this program",
+    "code" : "FORBIDDEN_REST_VERSION"
+  } ]
+}
+== pair2 v4 self
+HTTP 200
+{
+  "token" : "prg-65c9e831-42ce-4c57-a132-cb4b58f3da69",
+  "createdOn" : "2025-08-08T08:18:38",
+  "name" : "mubado",
+  "parentToken" : "prg-37200bb9-5c16-11e5-8009-0050569ad8cb",
+  "fundingAccountToken" : "act-e097d810-43dd-4f4c-9bcb-ed7266c027a1",
+  "links" : [ {
+    "params" : {
+      "rel" : "self"
+    },
+    "href" : "https://api.sandbox.hyperwallet.com/rest/v4/programs/prg-65c9e831-42ce-4c57-a132-cb4b58f3da69"
+  } ]
+}
+== list users
+HTTP 204
+
+== users by email
+HTTP 204
+
+== create payee C
+HTTP 500
+{
+  "errors" : [ {
+    "message" : "A system error has occurred. Please try again. If you continue to receive this error, contact customer support for assistance (Ref ID: 0457fea3-b2b8-4d50-83c9-b914534cbc7f).",
+    "code" : "SYSTEM_ERROR"
+  } ]
+}
+== v4 nested users
+HTTP 404
+{
+  "errors" : [ {
+    "message" : "The requested resource was not found.",
+    "code" : "RESOURCE_NOT_FOUND"
+  } ]
+}
+== v3 users
+HTTP 403
+{
+  "errors" : [ {
+    "message" : "This REST version is not supported for this program",
+    "code" : "FORBIDDEN_REST_VERSION"
+  } ]
+}
+== v3 create
+HTTP 403
+{
+  "errors" : [ {
+    "message" : "This REST version is not supported for this program",
+    "code" : "FORBIDDEN_REST_VERSION"
+  } ]
+}
+== v2 users
+HTTP 404
+{"responseCode":"RESOURCE_NOT_FOUND","i18nMessage":"The requested resource was not found.","responseDescription":"The requested resource was not found"}
+== create US
+HTTP 500
+{
+  "errors" : [ {
+    "message" : "A system error has occurred. Please try again. If you continue to receive this error, contact customer support for assistance (Ref ID: 43de50ca-008d-4ad3-a7ba-55cbe04ba609).",
+    "code" : "SYSTEM_ERROR"
+  } ]
+}
+== create BIZ
+HTTP 500
+{
+  "errors" : [ {
+    "message" : "A system error has occurred. Please try again. If you continue to receive this error, contact customer support for assistance (Ref ID: 6cfa6508-345c-44d1-8054-ccfc4f71b693).",
+    "code" : "SYSTEM_ERROR"
+  } ]
+}
+USER=
+DONE Thu Dec 10 08:59:12 UTC 2026
