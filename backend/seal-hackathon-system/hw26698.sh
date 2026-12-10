@@ -13,8 +13,8 @@ p "pair2 v4 self" -H "Authorization: Basic $B2" "$S/rest/v4/programs/prg-65c9e83
 TS=$(date +%s)
 p "list users" -H "Authorization: Basic $B2" "$S/rest/v4/users?limit=3"
 p "users by email" -H "Authorization: Basic $B2" "$S/rest/v4/users?email=support@yanobeauty.com"
-p "create payee B" -X POST -H "Authorization: Basic $B2" -H "$J" -d "{\"clientUserId\":\"yb$TS\",\"profileType\":\"INDIVIDUAL\",\"firstName\":\"Yano\",\"lastName\":\"Beauty\",\"email\":\"support@yanobeauty.com\",\"dateOfBirth\":\"1990-01-01\",\"addressLine1\":\"1 Main St\",\"city\":\"Berlin\",\"stateProvince\":\"BE\",\"country\":\"DE\",\"postalCode\":\"10115\",\"programToken\":\"prg-65c9e831-42ce-4c57-a132-cb4b58f3da69\"}" "$S/rest/v4/users"
-UT=$(python3 -c "import json;print(json.load(open('/tmp/b')).get('token',''))" 2>/dev/null)
+p "create payee C" -X POST -H "Authorization: Basic $B2" -H "$J" -d "{\"clientUserId\":\"yb$TS\",\"profileType\":\"INDIVIDUAL\",\"firstName\":\"Yano\",\"lastName\":\"Beauty\",\"email\":\"support@yanobeauty.com\",\"dateOfBirth\":\"1990-01-01\",\"phoneNumber\":\"+4930123456\",\"mobileNumber\":\"+491701234567\",\"addressLine1\":\"1 Main St\",\"city\":\"Berlin\",\"stateProvince\":\"BE\",\"country\":\"DE\",\"postalCode\":\"10115\",\"language\":\"en\",\"programToken\":\"prg-65c9e831-42ce-4c57-a132-cb4b58f3da69\"}" "$S/rest/v4/users"
+UT=$(python3 -c "import json;print(json.load(open('/tmp/b')).get('token',''))" 2>/dev/null || true)
 echo "USER=$UT"
 if [ -n "$UT" ]; then
  p "add paypal method" -X POST -H "Authorization: Basic $B2" -H "$J" -d "{\"type\":\"PAYPAL_ACCOUNT\",\"email\":\"support@yanobeauty.com\"}" "$S/rest/v4/users/$UT/transfer-methods"
