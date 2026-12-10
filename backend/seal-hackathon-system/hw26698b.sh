@@ -12,7 +12,7 @@ TS=$(date +%s)
 p(){ local n="$1"; shift; echo "== $n"; curl -sS -m 25 -A "$UA" -H 'Accept: application/json' -o /tmp/b -w 'HTTP %{http_code}\n' "$@" 2>&1; head -c 500 /tmp/b; echo; }
 p "tm types" -H "Authorization: Basic $B1" "$S/users/$USR/transfer-methods"
 for t in PAYPAL PAYPAL_ACCOUNT BANK_CARD; do p "add $t" -X POST -H "Authorization: Basic $B1" -H "$J" -d "{\"type\":\"$t\",\"email\":\"support@yanobeauty.com\"}" "$S/users/$USR/transfer-methods"; done
-p "add bank" -X POST -H "Authorization: Basic $B1" -H "$J" -d '{"type":"BANK_ACCOUNT","transferMethodCountry":"US","transferMethodCurrency":"USD","branchId":"021000021","bankAccountId":"123456789","bankAccountPurpose":"CHECKING"}' "$S/users/$USR/transfer-methods"
+p "add bank" -X POST -H "Authorization: Basic $B1" -H "$J" -d '{"type":"BANK_ACCOUNT","transferMethodCountry":"US","transferMethodCurrency":"USD","branchId":"021000021","bankAccountId":"'$(shuf -i 100000000-999999999 -n1)'","bankAccountPurpose":"CHECKING"}' "$S/users/$USR/transfer-methods"
 TM=$(python3 -c "import json;print(json.load(open('/tmp/b')).get('token',''))" 2>/dev/null || true)
 echo TM=$TM
 [ -n "$TM" ] && p "transfer" -X POST -H "Authorization: Basic $B1" -H "$J" -d "{\"sourceToken\":\"$FA\",\"destinationToken\":\"$TM\",\"clientTransferId\":\"yb$TS\",\"amount\":\"9.00\",\"currency\":\"USD\",\"memo\":\"yano\"}" "$S/transfers"
